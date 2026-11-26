@@ -4,6 +4,7 @@ import Footer from '@/components/Footer';
 import ServicesSection from '@/components/ServicesSection';
 import AppsShowcase from '@/components/AppsShowcase';
 import IridescentOrb from '@/components/IridescentOrb';
+import { ProcessSection, ClientsSection } from '@/components/TrustSections';
 import ProjectCard from '@/components/ProjectCard';
 import { PROJETS, PROJETS_VEDETTE } from '@/lib/projets';
 
@@ -101,6 +102,12 @@ export default function HomePage() {
 
 
         {/* =========================
+            MÉTHODE
+        ========================== */}
+        <ProcessSection />
+
+
+        {/* =========================
             APPLICATIONS MOBILES
         ========================== */}
         <AppsShowcase />
@@ -166,6 +173,12 @@ export default function HomePage() {
           </div>
 
         </section>
+
+
+        {/* =========================
+            CLIENTS & AVIS
+        ========================== */}
+        <ClientsSection />
 
 
         {/* =========================

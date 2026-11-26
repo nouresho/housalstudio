@@ -2275,3 +2275,35 @@ html{ overflow-x:clip; }
   .pf-grid{ grid-template-columns:minmax(0,1fr); }
   .pf-done{ padding:32px 20px; }
 }
+
+
+/* ---------- Bouton WhatsApp flottant ---------- */
+.wa-float{ position:fixed; left:20px; bottom:20px; z-index:90; display:inline-flex; align-items:center; gap:10px; height:56px; min-width:56px; padding:0 14px; border-radius:999px; background:#1FA855; color:#fff; box-shadow:0 14px 30px -10px rgba(31,168,85,0.7); transition:transform 0.25s ease, background 0.25s ease; }
+.wa-float:hover{ transform:translateY(-3px); background:#178C46; }
+.wa-float-label{ font-size:14px; font-weight:700; max-width:0; overflow:hidden; white-space:nowrap; transition:max-width 0.35s ease, margin 0.35s ease; }
+.wa-float:hover .wa-float-label, .wa-float:focus-visible .wa-float-label{ max-width:140px; margin-right:6px; }
+@media (max-width:700px){ .wa-float{ left:14px; bottom:14px; height:52px; min-width:52px; padding:0 12px; } }
+@media print{ .wa-float{ display:none; } }
+
+/* ---------- Comment on travaille ---------- */
+.process-section{ padding:96px 0; }
+.process-title{ font-size:clamp(28px,4vw,42px); margin:0 0 44px; }
+.process-grid{ list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:22px; }
+.process-step{ background:var(--white); border:1px solid var(--grey-line); border-radius:22px; padding:28px 24px; }
+.process-num{ display:block; font-family:'Archivo Black',sans-serif; font-size:40px; line-height:1; margin-bottom:16px; }
+.process-step h3{ font-size:18px; font-weight:800; margin:0 0 8px; }
+.process-step p{ font-size:14.5px; line-height:1.6; color:#5A5A5A; margin:0; }
+@media (max-width:960px){ .process-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:560px){ .process-grid{ grid-template-columns:minmax(0,1fr); } .process-section{ padding:64px 0; } }
+
+/* ---------- Clients & avis ---------- */
+.clients-section{ padding:56px 0 72px; }
+.clients-label{ text-align:center; font-size:12px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:#8A8A8A; margin:0 0 22px; }
+.clients-row{ list-style:none; padding:22px 0; margin:0; display:flex; flex-wrap:wrap; justify-content:center; gap:14px 44px; border-top:1px solid var(--grey-line); border-bottom:1px solid var(--grey-line); }
+.clients-row li{ font-family:'Archivo Black',sans-serif; text-transform:uppercase; font-size:clamp(15px,1.8vw,20px); color:var(--ink); opacity:0.55; transition:opacity 0.25s ease, color 0.25s ease; }
+.clients-row li:hover{ opacity:1; color:var(--navy); }
+.avis-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:22px; margin-top:40px; }
+.avis-card{ margin:0; background:var(--white); border:1px solid var(--grey-line); border-radius:22px; padding:26px 24px; }
+.avis-card blockquote{ margin:0 0 16px; font-size:15.5px; line-height:1.65; color:var(--ink); }
+.avis-card figcaption strong{ display:block; font-size:14px; }
+.avis-card figcaption span{ font-size:13px; color:#7A7A7A; }

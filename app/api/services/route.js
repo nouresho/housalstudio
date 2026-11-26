@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { createSupabaseServerClient } from '@/lib/supabase-server';
+import { estAdmin, refuse } from '@/lib/admin';
 
 // GET - Fetch all services (public)
 export async function GET(request) {
@@ -34,8 +35,9 @@ export async function GET(request) {
   return NextResponse.json(data);
 }
 
-// POST - Create new service (public)
+// POST - Create new service (agence uniquement)
 export async function POST(request) {
+  if (!estAdmin(request)) return refuse();
   const body = await request.json();
   const { titre, description, icon, prix, duree, ordre, actif } = body;
 
@@ -62,8 +64,9 @@ export async function POST(request) {
   return NextResponse.json(data, { status: 201 });
 }
 
-// PUT - Update service (public)
+// PUT - Update service (agence uniquement)
 export async function PUT(request) {
+  if (!estAdmin(request)) return refuse();
   const body = await request.json();
   const { id, titre, description, icon, prix, duree, ordre, actif } = body;
 
@@ -95,8 +98,9 @@ export async function PUT(request) {
   return NextResponse.json(data);
 }
 
-// DELETE - Delete service (public)
+// DELETE - Delete service (agence uniquement)
 export async function DELETE(request) {
+  if (!estAdmin(request)) return refuse();
   const { searchParams } = new URL(request.url);
   const id = searchParams.get('id');
 

@@ -19,7 +19,7 @@ export async function generateMetadata({ params }) {
   if (!trouve) return {};
   const { offre, pack } = trouve;
   return {
-    title: `Devis ${offre.label} — Pack ${pack.nom} | Housal Studio`,
+    title: `Devis ${offre.label} — Pack ${pack.nom}`,
     description: `${pack.description} ${prixTexte(pack)}. Demandez votre devis en 1 minute, réponse sur WhatsApp.`,
   };
 }
