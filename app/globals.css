@@ -2227,3 +2227,51 @@ body::after{
 }
 /* aucune page ne doit défiler horizontalement sur mobile */
 html{ overflow-x:clip; }
+
+/* =========================================================
+   PAGE DEVIS D'UN PACK — /devis/[slug]
+========================================================= */
+.devis-page{ padding:140px 0 100px; }
+.devis-grid{ display:grid; grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr); gap:56px; align-items:start; }
+.devis-recap{ position:sticky; top:110px; background:var(--white); border:1px solid var(--grey-line); border-radius:24px; padding:32px 30px; box-shadow:0 18px 40px -28px rgba(11,10,46,0.35); }
+.devis-back{ display:inline-block; font-size:13px; font-weight:600; color:#6B6B6B; margin-bottom:22px; }
+.devis-back:hover{ color:var(--orange); }
+.devis-title{ font-size:clamp(30px,3.6vw,44px); margin:0 0 12px; }
+.devis-price{ font-size:clamp(28px,3vw,36px); font-weight:800; color:var(--orange); margin-bottom:6px; }
+.devis-price small{ font-size:0.5em; font-weight:600; opacity:0.75; }
+.devis-recap .pack-before{ margin:0 0 10px; }
+.devis-desc{ color:#5A5A5A; line-height:1.6; margin:10px 0 18px; }
+.devis-inclus{ list-style:none; padding:0; margin:0 0 18px; }
+.devis-inclus li{ display:flex; gap:10px; padding:9px 0; border-bottom:1px solid var(--grey-line); font-size:14.5px; }
+.devis-inclus li:last-child{ border-bottom:none; }
+.devis-inclus .check{ color:var(--orange); font-weight:800; }
+.devis-note{ font-size:12.5px; font-weight:600; letter-spacing:0.04em; color:#8A8A8A; margin:0 0 22px; }
+.devis-steps{ display:grid; gap:10px; padding-top:18px; border-top:1px dashed var(--grey-line); }
+.devis-steps div{ display:flex; align-items:center; gap:12px; font-size:13.5px; color:#4A4A4A; }
+.devis-steps b{ flex-shrink:0; width:26px; height:26px; border-radius:50%; background:var(--navy); color:#fff; display:flex; align-items:center; justify-content:center; font-size:12px; }
+
+.pack-form fieldset{ border:none; padding:0; margin:0 0 26px; }
+.pack-form legend{ font-family:'Archivo Black',sans-serif; text-transform:uppercase; font-size:13px; letter-spacing:0.06em; color:var(--navy); margin-bottom:12px; padding:0; }
+.pf-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 22px; }
+.pf-grid .cf-field-wide{ grid-column:1 / -1; }
+.pack-form select{ width:100%; font:inherit; font-size:15px; padding:12px 0; border:none; border-bottom:1px solid var(--grey-line); background:transparent; color:var(--ink); border-radius:0; appearance:none; -webkit-appearance:none;
+  background-image:linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+  background-position:calc(100% - 14px) 50%, calc(100% - 9px) 50%; background-size:5px 5px; background-repeat:no-repeat; }
+.pack-form select:focus{ outline:none; border-bottom-color:var(--orange); }
+.pf-submit{ width:100%; justify-content:center; display:inline-flex; align-items:center; gap:10px; margin-top:6px; }
+
+.pf-done{ background:var(--white); border:1px solid var(--grey-line); border-radius:24px; padding:40px 32px; text-align:center; }
+.pf-done-icon{ width:64px; height:64px; margin:0 auto 18px; border-radius:50%; background:#1FA855; color:#fff; font-size:30px; display:flex; align-items:center; justify-content:center; }
+.pf-done h3{ font-family:'Archivo Black',sans-serif; text-transform:uppercase; font-size:22px; margin:0 0 10px; }
+.pf-done p{ color:#5A5A5A; line-height:1.6; max-width:440px; margin:0 auto 24px; }
+.pf-done-actions{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+
+@media (max-width:900px){
+  .devis-page{ padding:110px 0 70px; }
+  .devis-grid{ grid-template-columns:minmax(0,1fr); gap:32px; }
+  .devis-recap{ position:static; padding:26px 22px; }
+}
+@media (max-width:560px){
+  .pf-grid{ grid-template-columns:minmax(0,1fr); }
+  .pf-done{ padding:32px 20px; }
+}

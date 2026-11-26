@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import { OFFRES } from '@/lib/offres';
 
 /* =========================================================
    PACKS HOUSAL 2026 — prix en DH
@@ -17,49 +18,6 @@ const ICONES = {
   combo: <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />,
   app: <><rect x="7" y="2" width="10" height="20" rx="2" /><path d="M11 18h2" /></>,
 };
-
-const OFFRES = [
-  {
-    id: 'contenu', label: 'Création de contenu', note: 'Prix mensuel · sans engagement', icone: 'contenu',
-    packs: [
-      { nom: 'Starter', prix: '990 DH', mois: true, description: 'Être présent sur les réseaux, sans y passer vos soirées.', inclus: ['8 visuels (posts ou carrousels)', 'Légendes rédigées', 'Calendrier de publication', '1 réseau social'] },
-      { nom: 'Pro', prix: '1 990 DH', mois: true, tag: 'Le plus choisi', description: 'Du contenu régulier qui attire de nouveaux clients.', inclus: ['12 posts + 4 reels montés', '8 stories', 'Légendes + hashtags', '2 réseaux sociaux', 'Mini rapport mensuel'] },
-      { nom: 'Premium', prix: '3 490 DH', mois: true, description: "On s'occupe de tout, du tournage à la publication.", inclus: ['16 posts + 8 reels', 'Tournage sur place (½ journée / mois)', 'Community management', 'Rapport + point mensuel'] },
-    ],
-  },
-  {
-    id: 'branding', label: 'Branding', note: 'Identité de marque', icone: 'branding',
-    packs: [
-      { nom: 'Logo Express', prix: '790 DH', description: 'Un logo pro pour démarrer vite.', inclus: ['Logo + 2 variantes', 'Palette de couleurs', 'Fichiers PNG, SVG et PDF', '2 propositions au choix', 'Livré en 5 jours'] },
-      { nom: 'Identité', prix: '1 790 DH', tag: 'Meilleur rapport qualité-prix', description: 'Une image cohérente sur tous vos supports.', inclus: ['Logo + déclinaisons', 'Palette & typographies', 'Carte de visite', 'Mini charte graphique', '3 templates Instagram'] },
-      { nom: 'Marque complète', prix: '3 490 DH', description: 'Une marque forte, prête à grandir.', inclus: ['Tout le pack Identité', 'Moodboard & positionnement', 'Charte graphique complète', '6 templates réseaux sociaux', '1 support print (flyer ou menu)'] },
-    ],
-  },
-  {
-    id: 'web', label: 'Sites web', note: 'Domaine + hébergement 1 an inclus', icone: 'web',
-    packs: [
-      { nom: 'Landing', prix: '1 990 DH', description: 'Une page qui présente votre activité et fait appeler.', inclus: ['Page unique responsive', 'Bouton WhatsApp & appel', 'Google Maps & réseaux sociaux', 'Mise en ligne en 5 à 7 jours'] },
-      { nom: 'Vitrine', prix: '3 990 DH', tag: 'Recommandé', description: "Le site complet d'une entreprise sérieuse.", inclus: ["Jusqu'à 5 pages", 'Formulaire de contact', 'SEO de base + fiche Google Business', 'Statistiques de visites', 'Formation à la mise à jour'] },
-      { nom: 'E-commerce', prix: '6 990 DH', description: 'Vendre en ligne au Maroc, simplement.', inclus: ["Boutique jusqu'à 30 produits", 'Paiement à la livraison (+ en ligne en option)', 'Commandes reçues sur WhatsApp', 'Gestion des stocks'] },
-    ],
-  },
-  {
-    id: 'combos', label: 'Offres de lancement', note: 'Plusieurs services, un seul prix', icone: 'combo',
-    packs: [
-      { nom: 'Démarrage', prix: '2 490 DH', avant: '2 780 DH', description: 'Logo Express + site Landing.', inclus: ['Logo + palette', 'Page web responsive', 'Domaine + hébergement 1 an', 'Prêt en 10 jours'] },
-      { nom: 'Lancement', prix: '4 990 DH', avant: '5 780 DH', tag: '− 790 DH', description: 'Identité + site Vitrine.', inclus: ['Pack Identité complet', 'Site Vitrine 5 pages', 'Fiche Google Business', 'Prêt en 3 semaines'] },
-      { nom: 'Visibilité', prix: '6 990 DH', avant: '7 770 DH', description: 'Identité + Vitrine + 1er mois de contenu Pro.', inclus: ['Pack Identité complet', 'Site Vitrine 5 pages', '1 mois de contenu Pro', 'Lancement en 1 mois'] },
-    ],
-  },
-  {
-    id: 'apps', label: 'Applications mobiles', note: 'iOS & Android · sur devis', icone: 'app',
-    packs: [
-      { nom: 'App simple', prix: '15 000 DH', apartir: true, description: 'Une première version pour tester votre idée.', inclus: ["Jusqu'à 8 écrans", 'Comptes utilisateurs', 'Notifications', 'Publication sur les stores'] },
-      { nom: 'App complète', prix: '30 000 DH', apartir: true, description: 'Une app connectée à votre activité.', inclus: ['20+ écrans, espaces par profil', 'Réservations ou commandes', "Interface d'administration", 'Plusieurs langues'] },
-      { nom: 'Maintenance', prix: '900 DH', mois: true, description: 'Votre app reste à jour.', inclus: ['Corrections & mises à jour', 'Compatibilité nouvelles versions', 'Petites évolutions (2 h / mois)'] },
-    ],
-  },
-];
 
 const A_LA_CARTE = [
   ['Post / visuel supplémentaire', '100 DH'], ['Carrousel', '150 DH'], ['Reel monté', '200 DH'],
@@ -198,7 +156,7 @@ export default function PlansPage() {
                     </ul>
 
                     <Link
-                      href={`/contact?sujet=${encodeURIComponent(`Devis — ${offre.label} : pack ${plan.nom} (${plan.apartir ? 'dès ' : ''}${plan.prix}${plan.mois ? ' / mois' : ''})`)}`}
+                      href={`/devis/${plan.slug}`}
                       className={plan.tag ? 'btn' : 'btn outline'}
                     >
                       Demander un devis
